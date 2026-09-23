@@ -37,11 +37,11 @@ export const Projects: ProjectInterface[] = [
       shortDescription:
         "Interactive birdsong synthesizer with real-time tone control, nine recording slots, and accelerated sequence playback.",
       websiteLink: "https://youtu.be/smx3y41KDS0",
-      reportLink: "/projects/bird-synth/Bird_Synthesizer_Report.pdf",
+      reportLink: "https://drive.google.com/file/d/10kUMvOP1qniBMIY4aCSW-_tAxK_iAag-/view?usp=sharing",
       techStack: ["C", "RP2350", "SPI", "Signal Processing"],
       startDate: new Date("2026-09-01"), // Confirm actual start date
       endDate: new Date("2026-09-22"),   // Confirm actual completion date
-      companyLogoImg: "/projects/bird-synth/hardware.png",
+      companyLogoImg: "/projects/bird-synth/cover.png",
       descriptionDetails: {
         paragraphs: [
           "Built with two teammates for Cornell ECE 4760, this interactive synthesizer generates birdsong-like calls on a Raspberry Pi Pico 2 using direct digital synthesis. A slide potentiometer controls frequency across a programmed 0–10 kHz range, while a matrix keypad supports recording, playback, and composition.",
