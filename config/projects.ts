@@ -25,9 +25,47 @@ export interface ProjectInterface {
   companyLogoImg: any;
   descriptionDetails: DescriptionDetailsInterface;
   pagesInfoArr: PagesInfoInterface[];
+  reportLink?: string;
 }
 
 export const Projects: ProjectInterface[] = [
+    {
+      id: "bird-synth",
+      companyName: "RP2350 Birdsong Synthesizer",
+      type: "Personal",
+      category: ["Embedded Systems"],
+      shortDescription:
+        "Interactive birdsong synthesizer with real-time tone control, nine recording slots, and accelerated sequence playback.",
+      websiteLink: "https://youtu.be/smx3y41KDS0",
+      reportLink: "/projects/bird-synth/Bird_Synthesizer_Report.pdf",
+      techStack: ["C", "RP2350", "SPI", "Signal Processing"],
+      startDate: new Date("2026-09-01"), // Confirm actual start date
+      endDate: new Date("2026-09-22"),   // Confirm actual completion date
+      companyLogoImg: "/projects/bird-synth/hardware.png",
+      descriptionDetails: {
+        paragraphs: [
+          "Built with two teammates for Cornell ECE 4760, this interactive synthesizer generates birdsong-like calls on a Raspberry Pi Pico 2 using direct digital synthesis. A slide potentiometer controls frequency across a programmed 0–10 kHz range, while a matrix keypad supports recording, playback, and composition.",
+          "I implemented DDS generation, the timer interrupt and timing instrumentation, and ADC integration for the potentiometer. I also contributed to system bring-up, debugging, oscilloscope measurements, and final report integration.",
+          "Our system sends synthesized audio to an MCP4822 DAC over SPI and supports nine recording slots with approximately tenfold accelerated playback. Oscilloscope measurements captured an instrumented interrupt duration of approximately 2.09 microseconds within a 20.2-microsecond interrupt period.",
+          "We compared synthesized calls with a northern cardinal reference using spectrograms. The system produced repeatable birdsong-like sequences, although Merlin Bird ID did not recognize the synthesized calls during testing.",
+        ],
+        bullets: [
+          "Implemented DDS with a 32-bit phase accumulator and sine lookup table.",
+          "Integrated ADC-based potentiometer control over a programmed 0–10 kHz range.",
+          "Instrumented and measured audio interrupt timing with an oscilloscope.",
+          "Helped integrate and test recording, accelerated playback, and sequence composition.",
+        ],
+      },
+      pagesInfoArr: [
+        {
+          title: "Synthesizer Hardware",
+          description:
+            "Raspberry Pi Pico 2, slide potentiometer, matrix keypad, and MCP4822 DAC.",
+          imgArr: ["/projects/bird-synth/hardware.png"],
+        },
+      ],
+    },
+    
   {
     id: "dbf-propulsion",
     companyName: "CU Design Build Fly",
@@ -227,7 +265,7 @@ export const Projects: ProjectInterface[] = [
   shortDescription:
     "ESP32-based wearable that detects falls using an MPU6050 sensor.",
   websiteLink: "/projects/fall-detector", // internal page
-  githubLink: "hhttps://github.com/arielslai/ESP32-Fall-Detector/tree/main", // replace with your repo
+  githubLink: "https://github.com/arielslai/ESP32-Fall-Detector/tree/main", // replace with your repo
   techStack: ["ESP32", "Arduino", "MPU6050", "C++"],
   startDate: new Date("2025-06-01"),
   endDate: new Date("2025-07-31"),

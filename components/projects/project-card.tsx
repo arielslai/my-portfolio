@@ -31,12 +31,26 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <div className="flex gap-2 flex-wrap">
           <ChipContainer textArr={project.category} />
         </div>
-        <Link href={`/projects/${project.id}`} className="mt-auto">
-          <Button variant={"default"} className="mt-2 w-full sm:w-auto">
-            Read more
-            <Icons.chevronRight className="w-4 ml-1" />
+        <div className="mt-auto flex flex-col items-start gap-2 pt-2 md:pr-14">
+          <Button asChild className="w-full sm:w-auto">
+            <Link href={`/projects/${project.id}`}>
+              Read more
+              <Icons.chevronRight className="w-4 ml-1" />
+            </Link>
           </Button>
-        </Link>
+
+          {project.reportLink && (
+            <Button asChild variant="outline" className="w-full sm:w-auto">
+              <a
+                href={project.reportLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View Project Report
+              </a>
+            </Button>
+          )}
+        </div>
       </div>
       <div className="absolute bottom-4 right-4 p-3 rounded-full bg-background border border-border hidden md:block">
         {project.type === "Personal" ? (

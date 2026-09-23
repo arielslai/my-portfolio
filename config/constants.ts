@@ -59,7 +59,6 @@ export type ValidSkills =
   | "SQL"
   | "NoSQL"
   | "Framer Motion"
-  // New additions for hardware/embedded
   | "C++"
   | "Hardware Repair"
   | "Arduino"
@@ -87,8 +86,10 @@ export type ValidSkills =
   | "Community Building"
   | "Graphic Design"
   | "CUDA"
-  | "FPGA";
-
+  | "FPGA"
+  | "C"
+  | "RP2350"
+  | "SPI";
 
 export type ValidCategory =
   | "Full Stack"
@@ -107,8 +108,9 @@ export type ValidCategory =
   | "Community"
   | "Game Dev";
 
-
-export type ValidExpType = "Personal" | "Professional";
+export type ValidExpType =
+  | "Personal"
+  | "Professional";
 
 export type ValidPages =
   | "home"
