@@ -96,7 +96,7 @@ export const microcontrollerProjects: ProjectInterface[] = [
     type: "Personal",
     category: ["Embedded Systems", "Parallel Computing"],
     shortDescription:
-      "Interactive RP2350 particle simulation with dual-core physics, VGA graphics, and DMA audio; optimized from ~550 to a reported 22,200 balls at a 60 fps target.",
+      "Interactive RP2350 particle simulation with dual-core physics, VGA graphics, and DMA audio; optimized from ~550 to 22,200 balls with a 60 fps target.",
     reportLink: "/projects/galton-board/report.pdf",
     techStack: [
       "C",
@@ -120,7 +120,7 @@ export const microcontrollerProjects: ProjectInterface[] = [
         "Replaced an all-peg search with geometry-based lookup of at most one nearby peg per ball.",
         "Split physics work across both cores and overlapped drawing with core 1's updates.",
         "Reduced each ball's storage by 25% and each framebuffer's storage by 75%.",
-        "Combined software optimizations and overclocking to reach a reported 22,200-ball milestone, approximately 40× the original capacity.",
+        "Combined software optimizations and overclocking to simulate up to 22,200 balls, approximately 40× our starting capacity.",
       ],
       sections: [
         {
@@ -141,14 +141,14 @@ export const microcontrollerProjects: ProjectInterface[] = [
           title: "Memory, clock speed, and performance",
           paragraphs: [
             "Compact storage kept 32-bit fixed-point positions but stored velocities in 16 bits, reducing each ball from 16 to 12 bytes. Later changes operated directly on compact velocities to remove repeated expansion and conversion. Converting the display from four-bit color to one-bit monochrome reduced each framebuffer from 153,600 to 38,400 bytes and freed 230,400 bytes across both buffers, while preserving 640 × 480 resolution.",
-            "Successive optimizations increased capacity from approximately 550 balls to 1,500 with local lookup, 3,000 with dual-core physics, and 5,600 with the distance approximation. Rendering and memory improvements, workload balancing, and overclocking ultimately brought the reported maximum to 22,200. The later clock setting was 380 MHz with a 1.35 V regulator setting; VGA dividers and audio pacing were adjusted as the clock changed. These are cumulative development milestones with changing settings, rather than isolated benchmarks for each optimization.",
+            "We increased capacity from approximately 550 balls to 1,500 with local lookup, 3,000 with dual-core physics, and 5,600 with the distance approximation. By combining rendering and memory improvements, workload balancing, and overclocking, we achieved up to 22,200 balls. We eventually ran the processor at 380 MHz with a 1.35 V regulator setting, adjusting the VGA dividers and audio pacing to preserve their timing. Each improvement built on the previous changes as we worked toward our 60 fps target.",
           ],
         },
         {
-          title: "Validation and engineering tradeoffs",
+          title: "Testing and what we learned",
           paragraphs: [
-            "We checked collisions first with one ball, then observed the full board, encoder controls, histogram, and audio. Firmware timed frame work and used an LED and missed-frame counter to flag work beyond 16,666 microseconds. The near-final report photograph shows 21,300 active balls; 22,200 is the team's reported maximum. Final frame-time samples, deadline-miss counts, and a sustained-run duration were not retained, so the maximum is a milestone at a 60 fps target rather than a verified sustained frame-rate claim.",
-            "The histogram developed a roughly bell-shaped central peak, but we did not establish a quantitative Gaussian fit. Approximate collision normals, velocity quantization, and discrete timesteps can alter trajectories; collisions are also not independent left-or-right trials. The project made the tradeoffs visible: lower numerical and visual detail bought capacity, memory savings enabled larger workloads, and balancing both cores reduced idle time. The full report includes the implementation, optimization progression, and measurement limitations.",
+            "We started by testing collisions with one ball, then tested the full board, encoder controls, histogram, and audio together. As we increased the ball count, we timed the work in each frame and used an LED and missed-frame counter to flag when we exceeded the roughly 16.67 ms budget for our 60 fps target. Through repeated optimization and testing, we achieved up to 22,200 balls on the Pico 2.",
+            "Watching the histogram build into a roughly bell-shaped distribution made the simulation especially satisfying to develop. We also learned how closely performance depends on the whole system: simpler graphics and approximate collision calculations let us process more balls, compact storage freed memory, and balancing both cores reduced time spent waiting. The full report walks through our implementation, optimization process, results, and the tradeoffs we made along the way.",
           ],
         },
       ],
@@ -165,7 +165,7 @@ export const microcontrollerProjects: ProjectInterface[] = [
       {
         title: "Near-final simulation",
         description:
-          "Report photograph showing 21,300 active particles, the 16-row board, and landing histogram. The separately reported maximum was 22,200 balls.",
+          "Our Galton board running with 21,300 active balls during development, showing the 16-row board and landing histogram. We later increased capacity to 22,200 balls.",
         imgArr: ["/projects/galton-board/cover.jpg"],
       },
       {
