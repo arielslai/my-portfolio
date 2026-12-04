@@ -1,14 +1,17 @@
 import { ValidCategory, ValidExpType, ValidSkills } from "./constants";
+import { microcontrollerProjects } from "./microcontroller-projects";
 
 interface PagesInfoInterface {
   title: string;
   imgArr: string[];
   description?: string;
+  placeholderLabel?: string;
 }
 
-interface DescriptionDetailsInterface {
+export interface DescriptionDetailsInterface {
   paragraphs: string[];
   bullets: string[];
+  sections?: { title: string; paragraphs: string[] }[];
 }
 
 export interface ProjectInterface {
@@ -20,15 +23,19 @@ export interface ProjectInterface {
   websiteLink?: string;
   githubLink?: string;
   techStack: ValidSkills[];
-  startDate: Date;
-  endDate: Date;
+  startDate?: Date;
+  endDate?: Date;
+  dateLabel?: string;
   companyLogoImg: any;
+  coverFit?: "contain" | "cover";
   descriptionDetails: DescriptionDetailsInterface;
   pagesInfoArr: PagesInfoInterface[];
   reportLink?: string;
+  videos?: { title: string; description: string; url?: string }[];
 }
 
 export const Projects: ProjectInterface[] = [
+    ...microcontrollerProjects,
     {
       id: "bird-synth",
       companyName: "RP2350 Birdsong Synthesizer",

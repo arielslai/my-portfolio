@@ -89,7 +89,16 @@ export type ValidSkills =
   | "FPGA"
   | "C"
   | "RP2350"
-  | "SPI";
+  | "SPI"
+  | "I2C"
+  | "PWM"
+  | "PID Control"
+  | "Sensor Fusion"
+  | "VGA"
+  | "DMA"
+  | "PIO"
+  | "Fixed-Point Arithmetic"
+  | "Multicore Programming";
 
 export type ValidCategory =
   | "Full Stack"
@@ -108,9 +117,7 @@ export type ValidCategory =
   | "Community"
   | "Game Dev";
 
-export type ValidExpType =
-  | "Personal"
-  | "Professional";
+export type ValidExpType = "Personal" | "Professional";
 
 export type ValidPages =
   | "home"

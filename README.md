@@ -90,6 +90,29 @@ Easily personalize your portfolio using the configuration files below:
 
 All configuration files are well-organized and documented for a smooth customization process.
 
+### ECE 4760 project updates
+
+The PID helicopter and digital Galton board entries live in
+`config/microcontroller-projects.ts`. They appear first in `Projects`, so the
+homepage features them alongside the birdsong synthesizer.
+
+- Reports are served from `public/projects/pid-helicopter/report.pdf` and
+  `public/projects/galton-board/report.pdf`.
+- To update footage, edit the `url` field in each project's `videos`
+  array. Add more
+  entries for additional tuning clips. Linked videos appear on the cards and
+  detail pages; entries without a URL display a coming-soon space on the detail page.
+- To add photos, place files in the corresponding `public/projects/` directory
+  and add their `/projects/<id>/<filename>` URLs to the relevant `imgArr`.
+  Empty galleries with a `placeholderLabel` reserve a visible space for photos.
+- Add `githubLink` when a repository is publicly accessible. A private repository
+  copy under your account will still require access for visitors.
+- The dates shown for these entries are report months, not inferred start dates.
+
+Run `npm run dev` for local preview. The existing GitHub deployment history uses
+Vercel; successful pushes to the configured production branch trigger deployment
+through its Git integration. There is no GitHub Actions workflow in this checkout.
+
 ## 🌟 Features In Detail
 
 ### Professional Experience Timeline

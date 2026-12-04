@@ -1,9 +1,11 @@
+import type { DescriptionDetailsInterface } from "@/config/projects";
 import React from "react";
 
-const ProjectDescription: React.FC<{
-  paragraphs: string[];
-  bullets: string[];
-}> = ({ paragraphs, bullets }) => {
+const ProjectDescription: React.FC<DescriptionDetailsInterface> = ({
+  paragraphs,
+  bullets,
+  sections,
+}) => {
   return (
     <div>
       {paragraphs.map((paragraph, index) => (
@@ -16,6 +18,16 @@ const ProjectDescription: React.FC<{
           <li key={index}>{bullet}</li>
         ))}
       </ul>
+      {sections?.map((section) => (
+        <section className="mt-8" key={section.title}>
+          <h3 className="mb-3 font-heading text-2xl">{section.title}</h3>
+          {section.paragraphs.map((paragraph, index) => (
+            <p className="mb-4 leading-relaxed" key={index}>
+              {paragraph}
+            </p>
+          ))}
+        </section>
+      ))}
     </div>
   );
 };

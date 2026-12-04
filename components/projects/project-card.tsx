@@ -5,6 +5,7 @@ import { Icons } from "@/components/common/icons";
 import { Button } from "@/components/ui/button";
 import ChipContainer from "@/components/ui/chip-container";
 import type { ProjectInterface } from "@/config/projects";
+import ProjectLinks from "./project-links";
 
 interface ProjectCardProps {
   project: ProjectInterface;
@@ -13,42 +14,13 @@ interface ProjectCardProps {
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
     <div className="relative flex h-full w-full flex-col rounded-lg border border-border bg-background p-6">
-      {(project.websiteLink || project.reportLink) && (
-        <div className="mb-4 flex flex-wrap justify-end gap-2">
-          {project.websiteLink && (
-            <Button asChild>
-              <a
-                href={project.websiteLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {project.id === "bird-synth"
-                  ? "Watch Demo"
-                  : "Visit Website"}
-              </a>
-            </Button>
-          )}
-
-          {project.reportLink && (
-            <Button asChild variant="outline">
-              <a
-                href={project.reportLink}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                View Report
-              </a>
-            </Button>
-          )}
-        </div>
-      )}
-
       <div className="relative h-[200px] w-full flex-shrink-0">
         <Image
-          className="rounded-lg border border-border object-cover"
+          className={`rounded-lg border border-border bg-muted ${project.coverFit === "contain" ? "object-contain" : "object-cover"}`}
           src={project.companyLogoImg}
           alt={project.companyName}
           fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
       </div>
 
@@ -57,13 +29,15 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {project.companyName}
         </h5>
 
-        <p className="line-clamp-3 flex-grow font-normal text-muted-foreground">
+        <p className="flex-grow font-normal text-muted-foreground">
           {project.shortDescription}
         </p>
 
         <div className="flex flex-wrap gap-2">
           <ChipContainer textArr={project.category} />
         </div>
+
+        <ProjectLinks project={project} />
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-2">
           <Button asChild>
