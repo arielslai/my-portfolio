@@ -187,14 +187,27 @@ export default async function Project({ params }: ProjectPageProps) {
               <div>
                 <p>{page.description}</p>
                 {page.imgArr.map((img, ind) => (
-                  <Image
-                    src={img}
-                    key={ind}
-                    alt={`${page.title}${page.imgArr.length > 1 ? ` (${ind + 1})` : ""}`}
-                    width={720}
-                    height={405}
-                    className="my-4 rounded-md border bg-muted transition-colors"
-                  />
+                  <figure key={img} className="my-4">
+                    <Image
+                      src={img}
+                      alt={`${page.title}${page.imgArr.length > 1 ? ` (${ind + 1})` : ""}`}
+                      width={720}
+                      height={405}
+                      className="rounded-md border bg-muted transition-colors"
+                    />
+                    {page.fullSizeLink && (
+                      <figcaption className="mt-2">
+                        <a
+                          href={img}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm underline underline-offset-4"
+                        >
+                          Open full-size diagram: {page.title}
+                        </a>
+                      </figcaption>
+                    )}
+                  </figure>
                 ))}
                 {!page.imgArr.length && page.placeholderLabel && (
                   <div className="my-4 flex min-h-48 flex-col items-center justify-center gap-3 rounded-lg border border-dashed bg-muted/30 p-6 text-center text-muted-foreground">

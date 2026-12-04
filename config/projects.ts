@@ -1,4 +1,5 @@
 import { ValidCategory, ValidExpType, ValidSkills } from "./constants";
+import { computerArchitectureProject } from "./computer-architecture";
 import { microcontrollerProjects } from "./microcontroller-projects";
 
 interface PagesInfoInterface {
@@ -6,6 +7,7 @@ interface PagesInfoInterface {
   imgArr: string[];
   description?: string;
   placeholderLabel?: string;
+  fullSizeLink?: boolean;
 }
 
 export interface DescriptionDetailsInterface {
@@ -35,6 +37,7 @@ export interface ProjectInterface {
 }
 
 export const Projects: ProjectInterface[] = [
+    computerArchitectureProject,
     ...microcontrollerProjects,
     {
       id: "bird-synth",

@@ -98,9 +98,13 @@ export type ValidSkills =
   | "DMA"
   | "PIO"
   | "Fixed-Point Arithmetic"
-  | "Multicore Programming";
+  | "Multicore Programming"
+  | "RISC-V"
+  | "PyMTL3"
+  | "pytest";
 
 export type ValidCategory =
+  | "Computer Architecture"
   | "Full Stack"
   | "Frontend"
   | "Backend"
